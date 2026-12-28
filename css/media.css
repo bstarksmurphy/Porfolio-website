@@ -1,0 +1,189 @@
+/* hide hamburger at bigger screens */
+@media (min-width: 481px) {
+    .hamburger{
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px){
+    /* global */
+   body{
+    background-size: 8px 8px;
+   }
+
+    p.artistStatement{
+    font: 400 10px/10.5px Monospace, sans serif;
+    text-indent: 30px;
+   }
+
+    /* recreating the nav elements into a hamburger for smaller screens */
+    header{
+        position: absolute;
+        /* background-color: aquamarine; */
+    }
+    nav{
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+
+    flex-direction: column;
+    justify-content: unset;
+    flex: 1 0 auto;
+    z-index: 4;
+    width: 170px;
+    height: 100vh;
+    
+
+
+    transition: .3s ease;
+    background-color: var(--neutralBlueTran);
+    transform: translateX(-100%);
+    
+    opacity: 0;
+   }
+
+   nav .navBar{
+    display: block;
+    height: fit-content;
+    border: none;
+    /* position: relative; */
+   }
+
+   nav > ul.navBar li.navSect{
+    margin: 5px 0 5px 5px ;
+    padding: 4px 2px;
+    width: 150px;
+   }
+   nav > ul.navBar .navDrop li:nth-child(2){
+    margin: 0;
+   }
+   
+   .hamToggle:checked ~ nav{
+    transform: translateX(0);
+    opacity: 1;
+   }
+   nav > ul.navBar:nth-child(1){
+    margin-top: 40px;
+   }
+
+   /* redoing the dropdown on smaller screens */
+   nav > ul.navBar li.navSect a{
+    /* padding: 4px 0; */
+    margin: 0;
+    width: 145px;
+    text-align: left;
+    padding: 2px 5px;
+    border-radius: 5px;
+   }
+   .hamOpt{
+    display: none;
+   }
+
+   .dropHov .hamOpt ~ .navDrop{
+    display: block;
+    /* position: relative;
+    top: 0;
+    left: 0; */
+    transform: translate(-10px, 20px);
+    opacity: 0;
+    height: 0;
+    /* width: 145px; */
+    overflow: hidden;
+
+    transition: .3s ease;
+   }
+
+   /* nav > ul.navBar li.navSect .navDrop a{
+    text-align: left;
+    padding: 2px 5px;
+    border-radius: 5px;
+   } */
+
+   #hamOpt:checked ~ ul.navDrop{
+    height: 100%;
+    opacity: 1;
+   }
+
+
+
+
+
+
+    footer p{
+        font: 400 12px/12.5px Monospace, sans serif;
+
+        }
+
+     .footerimgs img{
+        cursor: pointer;
+        margin: 5px 5px;
+     }
+
+
+
+
+    /* home page */
+     html, body{
+        height: 100vh;
+        padding: 0;
+     }
+    .name{
+        margin-top: 50px;
+    }
+
+    div.categories{
+        align-self: center;
+        /* justify-content: center; */
+        padding-top: 20px;
+    }
+
+    div.categories h1{
+        /* display: -webkit-box; */
+        /* -webkit-box-orient: vertical; */
+        font: 25px/25.5px Michroma, sans serif;
+        /* -webkit-line-clamp: 2; */
+    }
+    .scrollImg {
+        margin-right: 20px;
+    }
+
+    .carouselCont{
+        padding: 20px 0;
+    }
+
+    #gdToggle:checked ~ .gd_options{
+        height: 80px;
+    }
+
+    /* about page */
+    .name{
+        text-align: center;
+    }
+    .opening{
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    /* text-align: center; */
+    width: fit-content;
+    }
+
+    .opening p{
+        margin: 20px 20px;
+    }
+
+    .header__img{
+        max-width: 300px;
+    }
+
+
+    /* project page */
+    
+
+}

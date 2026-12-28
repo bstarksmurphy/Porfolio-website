@@ -1,0 +1,309 @@
+a:visited:not(.currentPage), a:link:not(.currentPage){
+    color: var(--accentDark);
+    cursor: pointer;
+}
+
+/* hiding checkbox for hamburger nav on smaller screens */
+.hamOpt{
+    display: none;
+   }
+
+/* figuring out this nav situation
+------------------------------------------ */
+/* target full nav */
+nav{
+    display: flex;
+    justify-content: center;
+    /* width: fit-content; */
+    margin: 0 auto;
+    overflow: hidden;
+}  
+
+/* target all text in the nav */
+
+nav a, span{
+    font: 600 18px/18.5px Space Mono, sans serif;
+}
+
+/* target nav sections and nav submenu */
+
+nav .navBar {
+    background-color: var(--neutralBlue);
+    border-radius: 6px;
+    border: solid 2px var(--accentDark);
+    display: flex;
+    flex-wrap: wrap;
+    flex-flow: row;
+    padding: 0;
+
+    list-style-type: none;
+    z-index: 6;
+    /* height: 50px; */
+}
+
+nav > ul.navBar li.navSect {
+    background-color: var(--lightblue);
+    border: solid 2px var(--accentDark);
+    border-radius: 5px;
+    margin: 4px 6px;
+    display: flex;
+    padding: 5px 5px; 
+    /* z-index: 3; */
+
+}
+
+nav > ul.navBar li:nth-child(2){
+    margin: 4px 0;
+}
+
+
+/* target dropdown menu only */
+/* .navBar li:nth-child(3){
+    position: relative;
+} */
+
+.navDrop{
+    display: block;
+    overflow: hidden;
+    opacity: 0;
+    height: 0;
+    position: absolute;
+    width: fit-content;
+    padding: 2px 5px;
+    /* top: 100%; */
+
+    transform: translate(-50px, 25px);
+    transition: .25s ease;
+}
+.navDrop li{
+    display: block;
+    position: relative;
+    padding-top: 10px;
+    /* left: 0;
+    right: 0; */
+    /* width: 185px; */
+}
+
+.navDrop li a {
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    padding: 5px 5px;
+}
+
+.navDrop li a:nth-child(2){
+    width: 150px;
+}
+.dropHov:hover .navDrop{
+    display: block;
+    /* top: 50px; */
+    height: 90px;
+    opacity: 100%;
+ }
+
+ .navDrop a {
+    background-color: var(--lightblue);
+    border-radius: 2px;
+    border: solid 2px var(--accentDark);
+}
+
+ 
+/* current page styling */
+
+a.currentPage, span{
+    color: var(--accentDark);
+}
+
+
+/* hamburger from class */
+.hamToggle{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*
+Hamburger
+============================================= */
+/* 
+style the hamburger */
+.hamburger {
+    /* background-color: lightgreen; */
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center; /* aligns items on the cross axis when using flex items (y)*/
+   
+   transform: translateX(4px);
+    cursor: pointer;
+}
+
+
+/*
+Hamburger Lines
+============================================= */
+/* 
+style the center, top, and bottom lines */
+.hamburger__line, .hamburger__line::before, .hamburger__line::after{
+    background-color: var(--accentDark);
+    height: 2px;
+    width: 100%;
+}
+
+/* 
+create a positioning context for the top + bottom lines */
+.hamburger__line {
+    position: relative;
+    transition: transform 0.35s ease;
+}
+
+/* 
+position + transition the top + bottom lines */
+.hamburger__line::before, .hamburger__line::after{
+    content: "";
+
+    position: absolute;
+    left: 0;
+
+    transition: transform 0.35s ease, opacity 0.35s ease;
+
+}
+
+/* 
+move the top line above the center line */
+.hamburger__line::before{
+    transform: translateY(-5px);
+}
+
+/* 
+move the bottom line below the center line */
+.hamburger__line::after{
+    transform: translateY(5px);
+}
+
+/* 
+rotate the center line 135° clockwise when checked */
+.hamToggle:checked ~ .hamburger .hamburger__line {
+    transform: rotate(135deg);
+}
+
+/* 
+rotate + reposition the top + bottom lines when checked */
+.hamToggle:checked ~ .hamburger .hamburger__line::before,
+.hamToggle:checked ~ .hamburger .hamburger__line::after{
+    transform: rotate(90deg);
+}
+
+/* 
+fade out the bottom line as the X forms */
+.hamToggle:checked + .hamburger .hamburger__line::after{
+    opacity: 0;
+}
+
+/* 
+rotate the X a further 90° clockwise on hover (dont need for the hamburger because only on smaller screens so no hover*/
+/* .hamToggle:checked:hover + .hamburger .hamburger__line {
+    transform: rotate(225deg);
+} */ 
+
+
+
+/* ========================================== */
+
+/* NAV BAR STYLING
+.nav-bar{
+    transition: opacity ;
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+    animation-name: onLoadTransition;
+    animation-duration: .5s;
+
+}
+
+@keyframes onLoadTransition {
+    0% {opacity: 0%;}
+    100% {opacity: 100%;}
+}
+
+.nav-bar{
+    width: fit-content;
+}
+
+/* STYLING THE NAV SECTIONS */
+/* .nav-bar ul{
+    display: inline;
+    padding: 15px 5px 15px 5px;
+    background-color: var(--accentDark);
+    border: 1px dashed var(--accentDark);
+    border-radius: 5px;
+}
+
+.nav-bar li {
+    display: inline;
+    text-decoration: none;
+
+    list-style-type: none;
+    background-color: var(--backColor);
+
+    margin: 0 2px;
+    border-radius: 3px;
+    padding: 5px 5px 5px 5px;
+    transition: background-color .5s ease-in-out;
+}
+
+.nav-bar ul li:hover {
+    content: "";
+    background-color: var(--accentDark);
+}
+
+a:link, a:visited{
+    color: var(--base);
+}
+
+ .nav-bar a.currentPage{
+    color: var(--accentDark);
+ }  */
+
+
+
+/* STYLING NAV DROPDOWN */
+
+/* .nav{
+    display: flex;
+}
+.menu-toggle{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.sub-menu{
+    position: absolute;
+    width: 200px;
+    display: grid;
+
+    transform: translateX(-50%);
+    top: 200%;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition: grid-template-rows 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.sub-menu ul{
+    overflow-y: hidden;
+}
+
+.menu-toggle:checked ~ .sub-menu{
+    grid-template-rows: 1fr;
+    opacity: 1;
+} */
+
+
+

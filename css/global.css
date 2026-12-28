@@ -1,0 +1,144 @@
+html * {
+    cursor: url("../images/pointer.png"), default;
+}
+
+:root{
+    --backColorTrans: #edeec03c;
+    --backColor: #F6F6DF;
+    --lightblue: #cbeaf6;
+    --base: #01161e;
+    --neutralBlue: #84C8E6;
+    /* --neutralBlueVar: #68b7d8; */
+    --neutralBlueTran: #84c9e6e6;
+    --accentLight: #FFF9D1;
+    --accentDark: #01224C;
+    --transparentDark: #01214c22;
+}
+a.navSect {
+    font: 500 18px/19px Space Grotesk, sans serif;
+    text-decoration: none;
+ }
+ 
+a{
+    text-decoration: none;
+}
+
+p {
+    /* display: inline-block; */
+    font: 400 15px/16.5px Monospace, sans serif;
+    font-size: clamp(.7rem, 1.5vw, 1rem);
+    /* width: 500px; */
+    /* padding-left: 50px; */
+}
+
+body {
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+/* OVERALL BODY STYLING */
+
+    padding-top: 5px;
+    margin: 0;
+
+    background-size: 10px 10px;
+    background-image: 
+    linear-gradient(to right, var(--transparentDark) .50px, #00000000 .50px),
+    linear-gradient(to bottom, var(--transparentDark) .50px, #00000000 .50px);
+    background-color: var(--backColorTrans);
+  
+}
+
+main{
+    flex-grow: 1;
+    /* margin-bottom: 50px; */
+}
+.name{
+    font: 22px/23px Michroma, sans serif;
+
+    text-align: center;
+}
+
+/* styling the scrolling images */
+.carouselCont {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.imgCarousel{
+    display: flex;
+    max-width: max-content;
+    animation: bannerMove 30s linear infinite;
+}
+
+.scrollImg {
+    width: 30px;
+    margin-right: 45px;
+    display: grid;
+    place-items: center;
+}
+
+@keyframes bannerMove{
+    0%{
+        transform: translateX(0);
+    }
+    100%{
+        transform: translateX(-50%);
+    }
+}
+
+/* styling the footer elements */
+
+.footer{
+    justify-self: center;
+    align-items: center;
+    background-color: var(--accentDark);
+    /* align-items: center; */
+}
+
+footer{
+    /* background-color: var(--accentDark); */
+    color: var(--accentLight);
+    height: fit-content;
+
+    
+}
+
+footer p{
+    /* width: 100%; */
+    width: fit-content;
+    padding: 5px 0;
+    text-align: center;
+    margin: 0 auto;
+}
+.footerimgs{
+    text-align: center;
+    margin: 0 auto;
+    /* cursor: pointer; */
+}
+
+.footerimgs img{
+    cursor: pointer;
+}
+
+/* styling scrollbar */
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: var(--accentDark);
+}
+
+::-webkit-scrollbar-thumb{
+    background: var(--neutralBlue);
+    border-radius: 10px;
+    /* width: 10px; */
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: var(--lightblue);
+}
